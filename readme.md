@@ -25,9 +25,9 @@ If `e2fsprogs`, `kmod-fs-ext4`, and `kmod-zram` are installed before running ram
 
 ## Installation
 
-1. Download and extract the provided `.zip` file, placing the `ram-root` directory at the **root of your router's filesystem** (`/`). After extraction you should have `/ram-root/`.
+1. Download and extract the provided `.zip` file, placing the `ram-root` directory at the **root of your router's filesystem** (`/`). After extraction you should have `/root/ram-root/`.
 
-2. Edit `/ram-root/ram-root.cfg` to match your setup (server address, backup options, packages, etc.) before running for the first time.
+2. Edit `/root/ram-root/ram-root.cfg` to match your setup (server address, backup options, packages, etc.) before running for the first time.
 
 3. Optionally install recommended packages if your flash space allows:
    ```sh
@@ -42,7 +42,7 @@ If `e2fsprogs`, `kmod-fs-ext4`, and `kmod-zram` are installed before running ram
 
 ### First-time setup
 ```sh
-/ram-root/ram-root.sh init
+/root/ram-root/ram-root.sh init
 ```
 Runs the first-time installation: sets up the RAM drive, configures the server (if using remote backup), installs any defined packages, and registers ram-root in `/etc/init.d/` for future use.
 
@@ -88,7 +88,7 @@ Interactively upgrades installed packages using `apk upgrade`.
 
 ## Configuration highlights
 
-The config file at `/ram-root/ram-root.cfg` is self-documented. Key options:
+The config file at `/root/ram-root/ram-root.cfg` is self-documented. Key options:
 
 - **`SERVER`** — IP address of your backup server. Set to the router's own IP (or `localhost`) for local backup.
 - **`BACKUP`** — Enable or disable backup/restore functionality.
@@ -119,7 +119,7 @@ Define your required packages in `PRE_PACKAGES`. ram-root will install them fres
 
 ---
 
-## Included tools (`/ram-root/tools/`)
+## Included tools (`/root/ram-root/tools/`)
 
 | Script | Description |
 |---|---|

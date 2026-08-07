@@ -1,6 +1,6 @@
 #! /bin/sh
 
-export PATH="$PATH:/ram-root:/ram-root/tools"
+export PATH="$PATH:/ram-root:/root/ram-root/tools"
 
 calc() { awk "BEGIN{print $*}"; }; export calc
 

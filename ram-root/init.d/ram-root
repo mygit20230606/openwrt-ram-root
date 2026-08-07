@@ -9,12 +9,12 @@ START=99
 STOP=33
 
 start() {
-	/ram-root/ram-root.sh start
+	/root/ram-root/ram-root.sh start
 	exit $?
 }
 
 stop() {
-	/ram-root/ram-root.sh stop
+	/root/ram-root/ram-root.sh stop
 	exit $?
 }
 
@@ -27,12 +27,12 @@ reload () {
 }
 
 backup() {
-	/ram-root/ram-root.sh backup
+	/root/ram-root/ram-root.sh backup
 	exit $?
 }
 
 reset() {
-	/ram-root/ram-root.sh reset
+	/root/ram-root/ram-root.sh reset
 	exit $?
 }
 
@@ -42,6 +42,6 @@ status() {
 }
 
 upgrade() {
-	/ram-root/ram-root.sh upgrade
+	/root/ram-root/ram-root.sh upgrade
 	exit $?
 }

@@ -5,7 +5,7 @@
 #takes one argument/parameter: the name of the package which didn't install correctly and should be removed along with its dependencies
 #example: sh ./opkclean.sh <pacakge-name>
 
-type print_progress &>/dev/null || source /ram-root/functions/printprogress.sh
+type print_progress &>/dev/null || source /root/ram-root/functions/printprogress.sh
 
 if [ $# -ne 1 ]; then # HELP
     echo "Syntax: $(basename ${0}) <packagename>"

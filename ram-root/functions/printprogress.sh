@@ -1,4 +1,4 @@
-type sleep_ms &>/dev/null || source /ram-root/functions/sleepms.sh
+type sleep_ms &>/dev/null || source /root/ram-root/functions/sleepms.sh
 
 print_progress() { # Print progress indicator
 

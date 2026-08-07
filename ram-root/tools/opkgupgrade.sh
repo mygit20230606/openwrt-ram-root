@@ -4,10 +4,10 @@
 
 # set -x
 
-type opkg_update &>/dev/null || source /ram-root/functions/opkgupdate.sh
-type ask_bool &>/dev/null || source /ram-root/functions/askbool.sh
-type print_progress &>/dev/null || source /ram-root/functions/printprogress.sh
-#type debug &>/dev/null || source /ram-root/functions/debug.sh
+type opkg_update &>/dev/null || source /root/ram-root/functions/opkgupdate.sh
+type ask_bool &>/dev/null || source /root/ram-root/functions/askbool.sh
+type print_progress &>/dev/null || source /root/ram-root/functions/printprogress.sh
+#type debug &>/dev/null || source /root/ram-root/functions/debug.sh
 
 error() {
   echo -e "\a"

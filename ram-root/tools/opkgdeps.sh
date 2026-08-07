@@ -1,7 +1,7 @@
 #!/bin/ash
 
-type opkg_update &>/dev/null || source /ram-root/functions/opkgupdate.sh
-type print_progress &>/dev/null || source /ram-root/functions/printprogress.sh
+type opkg_update &>/dev/null || source /root/ram-root/functions/opkgupdate.sh
+type print_progress &>/dev/null || source /root/ram-root/functions/printprogress.sh
 
 getdeps () {
     # grab the "Depends:" line of "opkg info", remove the leading word,

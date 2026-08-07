@@ -220,11 +220,11 @@ do_chkconnection() { # check internet connection $1-seconds(default=60) $2-do_er
 do_init() { # server setup
   do_logger "Info: setting up first time"
 
-  do_mklink /ram-root/init.d/ram-root /etc/init.d
+  do_mklink /root/ram-root/init.d/ram-root /etc/init.d
   name="/root/.profile"
   touch ${name}
   sed -i '/^$/d; /shell_prompt/d' ${name}
-  echo -e "\nsource /ram-root/shell_prompt\n" >> ${name}
+  echo -e "\nsource /root/ram-root/shell_prompt\n" >> ${name}
 
   if ${BACKUP}; then
     if ${LOCAL_BACKUP}; then
@@ -247,7 +247,7 @@ do_init() { # server setup
 } # do_init
 
 do_update_repositories() {
-  type opkg_update >/dev/null || source /ram-root/functions/opkgupdate.sh
+  type opkg_update >/dev/null || source /root/ram-root/functions/opkgupdate.sh
   opkg_update ${INTERACTIVE} || do_error "Error: updating repository failed"
 }
 
@@ -354,6 +354,7 @@ do_post_pivot_root() {
   do_exec mount -o noatime,nodiratime,move ${OLD_ROOT}/dev /dev
   do_exec mount -o noatime,nodiratime,move ${OLD_ROOT}/tmp /tmp
   do_exec mount -o noatime,nodiratime,move ${OLD_ROOT}/sys /sys
+  [[ ! -d /overlay ]] && mkdir -p /overlay 
   do_exec mount -o noatime,nodiratime,move ${NEW_OVERLAY} /overlay
 
   do_chkconnection
@@ -438,8 +439,8 @@ OLD_ROOT="/old_root"
 NEW_OVERLAY="/tmp/overlay"
 CONFIG_NAME="ram-root.cfg"
 
-[[ -f /ram-root/${CONFIG_NAME} ]] || { do_logger "Error: config file '/ram-root/${CONFIG_NAME}' not exist"; exit 1; }
-source /ram-root/${CONFIG_NAME}
+[[ -f /root/ram-root/${CONFIG_NAME} ]] || { do_logger "Error: config file '/root/ram-root/${CONFIG_NAME}' not exist"; exit 1; }
+source /root/ram-root/${CONFIG_NAME}
 
 ${DEBUG} && set -xv
 
@@ -451,7 +452,7 @@ if [[ -f /tmp/ram-root.failsafe ]]; then
   do_logger "fix the problem & run 'rm /tmp/ram-root.failsafe' command to continue"
   [[ -t 1 ]] || exit 1
 
-  type ask_bool >/dev/null || source /ram-root/functions/askbool.sh
+  type ask_bool >/dev/null || source /root/ram-root/functions/askbool.sh
   ask_bool ${INTERACTIVE} -t 5 -d N "\a\nDo you want to remove it now" && {
     [[ -d ${NEW_OVERLAY} ]] && if ! umount ${NEW_OVERLAY} >/dev/null; then
       do_logger "Error: unmounting ${NEW_OVERLAY} was unsuccesful. Please reboot!"
@@ -482,7 +483,7 @@ SSH_CMD="nice -n 19 ssh -p ${PORT} -q $(__identity_file) ${USER}@${SERVER}"
 [[ "${OPT}" == "init" && -t 1 ]] && VERBOSE=true
 
 if ${VERBOSE}; then
-  type print_progress >/dev/null || source /ram-root/functions/printprogress.sh
+  type print_progress >/dev/null || source /root/ram-root/functions/printprogress.sh
   STDERR="-s"
 fi
 
@@ -531,7 +532,7 @@ case ${OPT} in
 
   stop)
     ${VERBOSE} && {
-      type ask_bool &>/dev/null || source /ram-root/functions/askbool.sh
+      type ask_bool &>/dev/null || source /root/ram-root/functions/askbool.sh
       ask_bool -i -t 10 -d n "\a\e[31mAre you sure\e[0m" || exit 1
       ${BACKUP} && if ask_bool -i -t 10 -d n "\a\e[31mDo you want to backup before rebooting\e[0m"; then
         do_chkconnection 30 N && do_backup
@@ -549,8 +550,8 @@ case ${OPT} in
     ${VERBOSE} && {
       ask_bool -i -t 10 -d n "\a\e[31mAre you sure\e[0m" || exit 1
       do_chkconnection 5 N || exit 1
-      type ask_bool &>/dev/null || source /ram-root/functions/askbool.sh
-      /ram-root/tools/opkgupgrade.sh ${INTERACTIVE}
+      type ask_bool &>/dev/null || source /root/ram-root/functions/askbool.sh
+      /root/ram-root/tools/opkgupgrade.sh ${INTERACTIVE}
       ${BACKUP} && ask_bool -i -t 10 -d n "\a\e[31mDo you want to backup now\e[0m" && do_backup
       exit 0
     }
