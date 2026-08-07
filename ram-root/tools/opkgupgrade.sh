@@ -58,7 +58,7 @@ opkg_update $INTERACTIVE; [[ $? -ne 0 ]] && { echo "Package repository update fa
 echo -e "\a\e[1mChecking${_COL_RST}\n"
 
 start_progress
-list="$(apk list -u | sed 's/-[0-9].*//'
+list="$(opkg list-upgradable | cut -d' ' -f1
 )"
 kill_progress
 [[ -z "$list" ]] && { echo -e "\e[1;5;31mNo package(s) to upgrade${_COL_RST}\a\n"; exit 1; }
@@ -77,5 +77,5 @@ echo -e "\n\n"
 ask_bool $INTERACTIVE -t 10 -d $DEFAULT "${_COL_RED}\aDo you want to continue${_COL_RST}" || { echo -e "\n"; exit 0; }
 
 for name in $list; do
-  ask_bool $INTERACTIVE -d $DEFAULT "\nUpgrade ${_COL_GRN}${name}${_COL_RST}" && { apk upgrade $name; [[ $? -ne 0 ]] && exit 1; }
+  ask_bool $INTERACTIVE -d $DEFAULT "\nUpgrade ${_COL_GRN}${name}${_COL_RST}" && { opkg upgrade $name; [[ $? -ne 0 ]] && exit 1; }
 done

@@ -16,24 +16,20 @@ opkg_update () {
 
   [[ $# -ge 1 && "$interactive" != "-i" ]] && interactive="-i"
 
-  if [ -d /tmp/cache/apk ]; then
-    local count=$(ls /tmp/cache/apk/ | wc -w)
-    [[ $count -gt 0 ]] && time=$(( $(date +%s) - $(date -r /tmp/cache/apk +%s) ))
+  if [ -d /var/opkg-lists ]; then
+    local count=$(ls /var/opkg-lists/ | wc -w)
+    [[ $count -gt 0 ]] && time=$(( $(date +%s) - $(date -r /var/opkg-lists +%s) ))
   fi
 
   [[ $time -ge 600 ]] && time=0
 
   if [[ $time -eq 0 ]]; then
-    if ! ( ping -s 1 -c 1 downloads.openwrt.org &>/dev/null ); then
-      echo -e "${_COL_RED}No internet connection${_COL_RST}"
-      return 1;
-    fi
-
     echo -e "${_COL_GRN}Updating repositories${_COL_RST}"
-      if ( apk update ); then
+      if ( opkg update ); then
         echo -e ${_OK_}
       else
         echo -e ${_FAIL_}
+        return 1
       fi
     echo
   fi

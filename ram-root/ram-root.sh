@@ -252,8 +252,8 @@ do_update_repositories() {
 }
 
 do_chk_packages() {
-  local list_installed="$(apk info)"
-  local list_available="$(apk list | sed 's/-[0-9].*//')"
+  local list_installed="$(opkg list-installed | cut -d' ' -f1)"
+  local list_available="$(opkg list | cut -d' ' -f1)"
   local pkgs
 
   for name in ${@}; do
@@ -268,7 +268,7 @@ do_install() { # install package(s)
   do_update_repositories
   local packages="$( do_chk_packages ${@} )"
   [[ -z "${packages}" ]] && return 1
-  do_exec apk add ${packages}
+  do_exec opkg install ${packages}
 }
 
 do_create_chroot_cmd() {
@@ -277,7 +277,7 @@ do_create_chroot_cmd() {
 
   cat << EOF > /tmp/pre_proc_pkgs.sh
 #!/bin/sh
-apk add ${packages}
+opkg install ${packages}
 exit $?
 EOF
   chmod +x /tmp/pre_proc_pkgs.sh
